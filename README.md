@@ -35,13 +35,28 @@ Cache memory scales with both sequence length *and* batch size, not just model w
 - **vLLM** — high-throughput serving, many concurrent users, GPU available, aggregate speed matters most
 - **llama.cpp** — cheap CPU-only or edge deployment, offline/on-device apps, single-user scenarios where footprint and no-GPU-dependency matter more than raw speed
 
-## Note
+## Scope
 
-The notebook title references TensorRT-LLM as a third engine for comparison, but the current notebook only implements and benchmarks vLLM and llama.cpp — TensorRT-LLM is not yet included.
+Only vLLM and llama.cpp are implemented and benchmarked. TensorRT-LLM is not included yet.
 
-## Requirements
+## Run outside Colab
 
-See `requirements.txt`. Note: this notebook was built for Google Colab and uses `google.colab.userdata` to read a Hugging Face token (`HF_TOKEN`) — outside Colab, set `HF_TOKEN` as an environment variable instead.
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt notebook
+export HF_TOKEN=hf_...   # your Hugging Face access token
+jupyter notebook llm_inference_comparison.ipynb
+```
+
+The token cell reads `HF_TOKEN` from Colab secrets when it runs in Colab, and from the environment everywhere else. Skip the cell that reinstalls nightly `torch` for CUDA 13.0: it is a Colab-specific workaround. A normal `pip install -r requirements.txt` pulls a `torch` build that matches `vllm`.
+
+**Hardware**
+
+- **GPU (needed for vLLM, the FP16 vs. 4-bit memory test, and the KV-cache cells):** an NVIDIA GPU with CUDA, compute capability 7.0 or newer, and about 16 GB of VRAM (the results here come from a 16 GB T4). vLLM runs on Linux only, so on Windows use WSL2.
+- **CPU (llama.cpp):** runs on any recent x86-64 or ARM machine with no GPU. Plan for at least 8 GB of RAM, and set `n_threads` in the llama.cpp cell to your physical core count.
+- **Disk:** about 5 GB for the FP16 weights (~3.1 GB) and the GGUF file (~1 GB) in the Hugging Face cache.
+
+On a CPU-only machine you can still run the llama.cpp cells; the vLLM, bitsandbytes and `torch.cuda` cells will fail.
 
 ## License
 
