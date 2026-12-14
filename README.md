@@ -60,4 +60,4 @@ On a CPU-only machine you can still run the llama.cpp cells; the vLLM, bitsandby
 
 ## License
 
-Add a license of your choice (MIT is a common default for benchmark/research repos like this).
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for the full text.
