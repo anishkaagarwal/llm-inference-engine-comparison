@@ -44,11 +44,12 @@ Only vLLM and llama.cpp are implemented and benchmarked. TensorRT-LLM is not inc
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt notebook
-export HF_TOKEN=hf_...   # your Hugging Face access token
+cp .env.example .env            # then put your Hugging Face token after HF_TOKEN=
+set -a && source .env && set +a # export it into this shell
 jupyter notebook llm_inference_comparison.ipynb
 ```
 
-The token cell reads `HF_TOKEN` from Colab secrets when it runs in Colab, and from the environment everywhere else. Skip the cell that reinstalls nightly `torch` for CUDA 13.0: it is a Colab-specific workaround. A normal `pip install -r requirements.txt` pulls a `torch` build that matches `vllm`.
+The token cell reads `HF_TOKEN` from Colab secrets when it runs in Colab, and from the environment everywhere else. Nothing loads `.env` automatically, so run the `source` line in the same shell before you start Jupyter. `.env` is gitignored; `.env.example` is the committed template. Skip the cell that reinstalls nightly `torch` for CUDA 13.0: it is a Colab-specific workaround. A normal `pip install -r requirements.txt` pulls a `torch` build that matches `vllm`.
 
 **Hardware**
 
