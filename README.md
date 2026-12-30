@@ -23,7 +23,7 @@ A hands-on benchmark comparing two LLM serving stacks — **vLLM** (GPU, FP16, b
 | vLLM (FP16), one prompt at a time | T4 GPU | ~27 | 6.46 s average per request (1.88–7.71 s) |
 | llama.cpp (GGUF Q4_K_M) | CPU | not measured | not measured |
 
-From the notebook outputs: up to 200 output tokens per request, one run each. The ~27 tokens/s comes from vLLM's progress bars (23–30 per request). The notebook loads the llama.cpp model but doesn't time it yet.
+From the notebook outputs: up to 200 output tokens per request, one run each. The ~27 tokens/s comes from vLLM's progress bars (23–30 per request). The notebook has a llama.cpp timing cell, but it hasn't been run yet.
 
 **Model size**
 | | vLLM (FP16) | llama.cpp (GGUF Q4_K_M) |
