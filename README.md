@@ -16,13 +16,22 @@ A hands-on benchmark comparing two LLM serving stacks — **vLLM** (GPU, FP16, b
 
 ## Key findings
 
+**Results**
+| Engine | Hardware | Tokens/s (output) | Latency |
+|---|---|---|---|
+| vLLM (FP16), 20 prompts batched | T4 GPU | 338.08 | 10.03 s for the whole batch |
+| vLLM (FP16), one prompt at a time | T4 GPU | ~27 | 6.46 s average per request (1.88–7.71 s) |
+| llama.cpp (GGUF Q4_K_M) | CPU | not measured | not measured |
+
+From the notebook outputs: up to 200 output tokens per request, one run each. The ~27 tokens/s comes from vLLM's progress bars (23–30 per request). The notebook loads the llama.cpp model but doesn't time it yet.
+
 **Model size**
 | | vLLM (FP16) | llama.cpp (GGUF Q4_K_M) |
 |---|---|---|
 | Size | ~3.09 GB | ~1.04 GB (~3x smaller) |
 
 **Throughput ≠ latency**
-vLLM batched (20 prompts at once) hit **328.54 tok/s** aggregate throughput. Sequential single-request latency ranged **1.88s–7.71s** per request. These are different measurements answering different questions — batching optimizes total system throughput, not the speed of any one request.
+vLLM batched (20 prompts at once) hit **338.08 tok/s** aggregate throughput. Sequential single-request latency ranged **1.88s–7.71s** per request. These are different measurements answering different questions — batching optimizes total system throughput, not the speed of any one request.
 
 **Quantization's memory impact**
 Loading the same model in FP16 vs. 4-bit directly (via Transformers/bitsandbytes) showed 4-bit cuts GPU memory to roughly a quarter of FP16 — independent of which inference engine is used downstream.
